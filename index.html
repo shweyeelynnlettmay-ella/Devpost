@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study AI</title>
+    <style>
+        :root {
+            --primary-blue: #4d72ff;
+            --primary-hover: #3b5ed6;
+            --bg-color: #f4f7fc;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --text-main: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding-bottom: 60px;
+        }
+
+        /* Top Hero Banner - Matches image_c06eed.png Style */
+        .hero-banner {
+            background-color: var(--primary-blue);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-banner h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .hero-banner p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Navbar Navigation Links */
+        .navbar {
+            background: white;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+
+        .navbar a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Sub-Hero Landing Callout */
+        .landing-intro {
+            text-align: center;
+            padding: 50px 20px;
+            background: white;
+            margin-bottom: 30px;
+        }
+
+        .landing-intro h2 {
+            color: var(--primary-blue);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .landing-intro p {
+            color: #64748b;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Main Structural Layout Content Wrapper */
+        .content-section {
+            max-width: 1100px;
+            margin: 0 auto 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        /* Features Cards Grid Layout - Matches image_c06f07.png */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Interactive App Workspaces Styling Structure */
+        .workspace-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"], input[type="date"], input[type="number"], select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            color: var(--text-main);
+            outline: none;
+            background-color: #ffffff;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(77, 114, 255, 0.15);
+        }
+
+        /* AI Interactive Outputs Blocks Styling */
+        .ai-output-response {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f8fafc;
+            border-left: 4px solid var(--primary-blue);
+            border-radius: 6px;
+            display: none; /* Controlled dynamically by JavaScript */
+            line-height: 1.6;
+        }
+
+        .ai-output-response h4 {
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        /* AI Study Assistant Chat Module */
+        .chat-window {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            height: 420px;
+            overflow-y: auto;
+            padding: 18px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            scroll-behavior: smooth;
+        }
+
+        .chat-empty {
+            margin: auto;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            max-width: 340px;
+        }
+
+        .chat-bubble {
+            max-width: 78%;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            line-height: 1.55;
+            white-space: pre-wrap;
+        }
+
+        .chat-bubble.user {
+            align-self: flex-end;
+            background: var(--primary-blue);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-bubble.assistant {
+            align-self: flex-start;
+            background: white;
+            color: var(--text-main);
+            border: 1px solid #e2e8f0;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-bubble.assistant.error {
+            border-color: #fca5a5;
+            color: #b91c1c;
+            background: #fef2f2;
+        }
+
+        .typing-dots {
+            align-self: flex-start;
+            display: flex;
+            gap: 4px;
+            padding: 12px 16px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            border-bottom-left-radius: 4px;
+        }
+
+        .typing-dots span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #94a3b8;
+            animation: typing-bounce 1.1s infinite ease-in-out;
+        }
+
+        .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes typing-bounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+            30% { transform: translateY(-4px); opacity: 1; }
+        }
+
+        .chat-input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-row input {
+            flex: 1;
+        }
+
+        .chat-input-row button {
+            white-space: nowrap;
+        }
+
+        .chat-input-row button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Hero Header Segment (References image_c06eed.png) -->
+    <div class="hero-banner">
+        <h1>Study AI</h1>
+        <p>Learn Smarter. Live Healthier.</p>
+    </div>
+
+    <!-- Sticky Navigation Menu Row -->
+    <div class="navbar">
+        <a href="#features">Features</a>
+        <a href="#assistant">AI Assistant</a>
+        <a href="#planner">Planner</a>
+        <a href="#mood">Mood Tracker</a>
+        <a href="#burnout">Burnout Check</a>
+    </div>
+
+    <!-- Hero Pitch Summary Deck Section -->
+    <div class="landing-intro">
+        <h2>AI-Powered Learning & Wellness Platform</h2>
+        <p>Supporting SDG 3 and SDG 4</p>
+        <button class="btn-primary" onclick="scrollToSection('planner')">Get Started</button>
+    </div>
+
+    <!-- 2. Features Metrics Component (References image_c06f07.png) -->
+    <div class="content-section" id="features">
+        <h3 class="section-title">Features</h3>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>📖 AI Study Assistant</h3>
+                <p>Ask questions and get micro-learning explanations structured for rapid retention. <a href="#assistant" style="color: var(--primary-blue); font-weight: 600;">Try it below ↓</a></p>
+            </div>
+            <div class="feature-card">
+                <h3>📅 Smart Study Planner</h3>
+                <p>Create personalized revision schedules balanced against target deadlines.</p>
+            </div>
+            <div class="feature-card">
+                <h3>😊 Mood Tracker</h3>
+                <p>Track daily wellness parameters and map aggregate emotional conditions.</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚠️ Burnout Detection</h3>
+                <p>Identify study exhaustion early using cognitive processing thresholds.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. AI Study Assistant Chat Module -->
+    <div class="content-section" id="assistant">
+        <h3 class="section-title">AI Study Assistant</h3>
+        <div class="workspace-box">
+            <div class="chat-window" id="chatWindow">
+                <div class="chat-empty" id="chatEmptyState">
+                    Ask me to explain a concept, break down a tricky problem, or quiz you on something you're studying.
+                </div>
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="chatInput" placeholder="Ask a question about anything you're studying…" onkeydown="if(event.key==='Enter'){event.preventDefault(); sendAssistantMessage();}">
+                <button class="btn-primary" id="chatSendBtn" onclick="sendAssistantMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Smart Study Planner Interactive Module (References image_c06f07.png / image_c06f0c.png) -->
+    <div class="content-section" id="planner">
+        <h3 class="section-title">Study Planner</h3>
+        <div class="workspace-box">
+            <div class="form-group">
+                <label for="subjectInput">Subject</label>
+                <input type="text" id="subjectInput" value="Mathematics" placeholder="e.g. Mathematics, Physics, Computer Science">
+            </div>
+            <div class="form-group">
+                <label for="dateInput">Exam Date</label>
+                <input type="date" id="dateInput">
+            </div>
+            <div class="form-group">
+                <label for="hoursInput">Study Hours Per Day</label>
+                <input type="number" id="hoursInput" min="1" max="16" placeholder="How many hours can you commit daily?">
+            </div>
+            <button class="btn-primary" onclick="calculateSmartSchedule()">Generate Optimized Schedule</button>
+
+            <!-- Embedded Local AI Planner Output -->
+            <div class="ai-output-response" id="plannerOutputBlock">
+                <h4>✨ StudyBuddy AI Recommendation Engine (SDG 4)</h4>
+                <div id="plannerOutputText"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Wellness Mood Tracker Module (References image_c06f0c.png) -->
+    <div class="content-section" id="mood">
+        <h3 class="section-title">Mood Tracker</h3>
+        <div class="workspace-box">
+            <div class="form-group">
+                <label for="moodSelect">How do you feel today?</label>
+                <select id="moodSelect">
+                    <option value="great">😀 Great</option>
+                    <option value="good">🙂 Good / Stable</option>
+                    <option value="tired">🥱 Tired / Overworked</option>
+                    <option value="stressed">😰 Highly Stressed / Anxious</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="moodNotes">Write how you feel today...</label>
+                <textarea id="moodNotes" rows="4" placeholder="Expressing your academic pressures or thoughts helps clear working memory channels..."></textarea>
+            </div>
+            <button class="btn-primary" onclick="processMoodAnalytics()">Submit Mood Log</button>
+
+            <!-- Embedded Local AI Mental Wellness Response -->
+            <div class="ai-output-response" id="moodOutputBlock">
+                <h4>🧠 Cognitive Support Engine Reflection (SDG 3)</h4>
+                <div id="moodOutputText"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Burnout Risk Matrix Diagnostic Check (References image_c06f0c.png) -->
+    <div class="content-section" id="burnout">
+        <h3 class="section-title">Burnout Risk Check</h3>
+        <div class="workspace-box">
+            <div class="form-group">
+                <label for="sleepHours">Sleep Hours (Last Night)</label>
+                <input type="number" id="sleepHours" min="0" max="24" placeholder="e.g. 7">
+            </div>
+            <div class="form-group">
+                <label for="studyHoursCheck">Study Hours (Today)</label>
+                <input type="number" id="studyHoursCheck" min="0" max="24" placeholder="e.g. 6">
+            </div>
+            <button class="btn-primary" onclick="computeBurnoutRiskMatrix()">Evaluate Personal Exhaustion Risk</button>
+
+            <!-- Embedded Local AI Burnout Diagnostics Output -->
+            <div class="ai-output-response" id="burnoutOutputBlock">
+                <h4>⚠️ Adaptive Well-being Health Telemetry (SDG 3)</h4>
+                <div id="burnoutOutputText"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE JAVASCRIPT SIMULATION PIPELINES -->
+    <script>
+        // Smooth scrolling helper navigation tool
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Feature 0 Logic: AI Study Assistant Chat (live Claude-powered)
+        let assistantHistory = [];
+
+        function renderChatBubble(role, text, isError = false) {
+            const chatWindow = document.getElementById('chatWindow');
+            const emptyState = document.getElementById('chatEmptyState');
+            if (emptyState) emptyState.remove();
+
+            const bubble = document.createElement('div');
+            bubble.className = `chat-bubble ${role}${isError ? ' error' : ''}`;
+            bubble.textContent = text;
+            chatWindow.appendChild(bubble);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+            return bubble;
+        }
+
+        function showTypingIndicator() {
+            const chatWindow = document.getElementById('chatWindow');
+            const dots = document.createElement('div');
+            dots.className = 'typing-dots';
+            dots.id = 'typingIndicator';
+            dots.innerHTML = '<span></span><span></span><span></span>';
+            chatWindow.appendChild(dots);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const dots = document.getElementById('typingIndicator');
+            if (dots) dots.remove();
+        }
+
+        async function sendAssistantMessage() {
+            const input = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('chatSendBtn');
+            const message = input.value.trim();
+            if (!message) return;
+
+            renderChatBubble('user', message);
+            assistantHistory.push({ role: 'user', content: message });
+            input.value = '';
+            input.disabled = true;
+            sendBtn.disabled = true;
+            showTypingIndicator();
+
+            try {
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-6',
+                        max_tokens: 1000,
+                        system: "You are the AI Study Assistant inside a student wellness and productivity app. Give clear, encouraging, exam-focused explanations. Keep answers concise and structured (short paragraphs or bullet points) so they're easy to read on a small screen.",
+                        messages: assistantHistory
+                    })
+                });
+
+                if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+
+                const data = await response.json();
+                const reply = (data.content || [])
+                    .filter(block => block.type === 'text')
+                    .map(block => block.text)
+                    .join('\n')
+                    .trim() || "I didn't get a response back — try asking that again.";
+
+                removeTypingIndicator();
+                renderChatBubble('assistant', reply);
+                assistantHistory.push({ role: 'assistant', content: reply });
+            } catch (err) {
+                removeTypingIndicator();
+                renderChatBubble('assistant', "Something went wrong reaching the assistant. Please try again in a moment.", true);
+                console.error('AI Study Assistant error:', err);
+            } finally {
+                input.disabled = false;
+                sendBtn.disabled = false;
+                input.focus();
+            }
+        }
+
+        // Feature 1 Logic: Smart Study Planner Scheduler (SDG 4)
+        function calculateSmartSchedule() {
+            const subject = document.getElementById('subjectInput').value || 'your exam subject';
+            const dateVal = document.getElementById('dateInput').value;
+            const hours = parseInt(document.getElementById('hoursInput').value);
+            const outputBlock = document.getElementById('plannerOutputBlock');
+            const outputText = document.getElementById('plannerOutputText');
+
+            if (!dateVal || isNaN(hours)) {
+                alert("Please select a valid exam date and input your available daily revision hours.");
+                return;
+            }
+
+            const today = new Date();
+            const examDate = new Date(dateVal);
+            const timeDiff = examDate.getTime() - today.getTime();
+            const daysLeft = Math.ceil(timeDiff / (1000 * 3600 * 24));
+
+            outputBlock.style.display = 'block';
+
+            if (daysLeft <= 0) {
+                outputText.innerHTML = `<strong>Schedule Alert:</strong> The targeted deadline has passed or is today! Reset the planning date matrices to recalculate optimization tracks.`;
+                return;
+            }
+
+            // AI algorithm simulation modeling study distribution
+            const totalTargetHours = daysLeft * hours;
+            let adviceText = `Detected <strong>${daysLeft} preparation days</strong> remaining until your <strong>${subject}</strong> exam targets. At your current rate of ${hours} hours/day, you will secure approximately <strong>${totalTargetHours} cumulative revision hours</strong>.<br><br>`;
+
+            if (hours > 8) {
+                adviceText += `⚠️ <strong>AI Optimization Alert:</strong> Planning over 8 daily hours risks intense cognitive saturation. We recommend shifting to a 50-minute studying / 10-minute resting cycle split to preserve information retention metrics.`;
+            } else if (daysLeft < 7) {
+                adviceText += `⚡ <strong>Urgent Framework Active:</strong> Focus 80% of your remaining study time on micro-testing and active recall flashcards rather than reading broad chapters.`;
+            } else {
+                adviceText += `✅ <strong>Optimal Learning Track:</strong> Your current preparation timeline is excellent. Spread topic segments across balanced blocks, placing heavy computational or conceptual theories first in your daily focus window.`;
+            }
+
+            outputText.innerHTML = adviceText;
+        }
+
+        // Feature 2 Logic: Emotional Content Parsing Companion (SDG 3)
+        function processMoodAnalytics() {
+            const mood = document.getElementById('moodSelect').value;
+            const notes = document.getElementById('moodNotes').value.toLowerCase();
+            const outputBlock = document.getElementById('moodOutputBlock');
+            const outputText = document.getElementById('moodOutputText');
+
+            outputBlock.style.display = 'block';
+            
+            let message = "";
+            
+            // Text keyword monitoring parameters
+            const stressTriggers = ['hard', 'fail', 'scared', 'tired', 'pressure', 'worry', 'cannot', 'overwhelmed'];
+            let textTriggerMatched = stressTriggers.some(word => notes.includes(word));
+
+            if (mood === 'stressed' || mood === 'tired' || textTriggerMatched) {
+                message = `It looks like academic pressure might be stacking up right now. Remember that your long-term health is completely foundational to good learning. <br><br><strong>🌿 Recommended AI Well-being Intervention:</strong> Try a 4-7-8 breathing sequence right now (Inhale for 4 seconds, hold for 7, exhale completely for 8). Clear your desk space, and remember that any single test is only a tiny snapshot of your capabilities. You've got this!`;
+            } else {
+                message = `Fantastic! Your mental space is currently balanced and structurally positive. This provides a prime neuroplastic window for complex logic processing and long-term storage consolidation. Maintain this stable baseline by integrating light walks between heavy study blocks!`;
+            }
+
+            outputText.innerHTML = message;
+        }
+
+        // Feature 3 Logic: Exhaustion & Sleep Risk Matrix Analytics (SDG 3)
+        function computeBurnoutRiskMatrix() {
+            const sleep = parseFloat(document.getElementById('sleepHours').value);
+            const study = parseFloat(document.getElementById('studyHoursCheck').value);
+            const outputBlock = document.getElementById('burnoutOutputBlock');
+            const outputText = document.getElementById('burnoutOutputText');
+
+            if (isNaN(sleep) || isNaN(study)) {
+                alert("Please input numerical hours for both sleep and study metrics.");
+                return;
+            }
+
+            outputBlock.style.display = 'block';
+            let diagnostics = "";
+
+            if (sleep < 7 && study > 8) {
+                diagnostics = `<span style="color:var(--danger); font-weight:700;">🚨 HIGH BURNOUT HAZARD PROFILE</span><br><br>
+                Your biological reset profile (Sleep: ${sleep}h) is insufficient to support your high computational workload (Study: ${study}h). Running at this configuration for consecutive days will induce working-memory depletion and high cognitive fatigue.<br><br>
+                <strong>Immediate Action Required:</strong> Enforce a strict 10-hour rest window tonight. Reduce tomorrow's active study hours by 25% and prioritize recuperative rest.`;
+            } else if (sleep >= 7 && study <= 8) {
+                diagnostics = `<span style="color:var(--success); font-weight:700;">🟢 HEALTHY SUSTAINABILITY STANDARDS</span><br><br>
+                Your configuration parameters are beautifully balanced! Getting ${sleep} hours of rest protects your brain's memory systems, allowing it to efficiently catalog the ${study} hours of academic content you studied today. Keep executing this sustainable rhythm!`;
+            } else {
+                diagnostics = `<span style="color:var(--warning); font-weight:700;">🟡 MODERATE OVERLOAD RISK</span><br><br>
+                Your system metrics show early signs of imbalance. Ensure that as your examination deadlines come closer, you do not let daily study hours borrow from your necessary sleep banks. Regular, predictable recovery cycles produce higher test results than late-night cramming sessions!`;
+            }
+
+            outputText.innerHTML = diagnostics;
+        }
+    </script>
+</body>
+</html>
